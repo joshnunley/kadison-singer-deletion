@@ -1,0 +1,83 @@
+{
+  "title": "Sharp spectral selection from finite lists",
+  "author": "Joshua Nunley",
+  "version": "0.1.0",
+  "date": "2026-12-18",
+  "field": "Operator theory / Spectral selection",
+  "short_title": "Sharp spectral selection from finite lists",
+  "summary": "Exact dimension-free constants for choosing one vector from each k-element list and for PSD selection with bounded mean rank. Finite simplex trees give the lower bounds. A determinant tensor proof reaches the Kadison–Singer extension theorem.",
+  "keywords": [
+    "kadison-singer",
+    "spectral-graph-theory",
+    "frame-theory",
+    "matrix-discrepancy",
+    "stable-polynomials",
+    "lean4",
+    "mathlib"
+  ],
+  "problem": "How small a spectral norm can one guarantee by selecting one positive semidefinite matrix from each of several finite supports?",
+  "scope": "One-sided upper bound in Loewner order, uniform over all finite positive dimensions and numbers of items. Positive probabilities, means A_i summing to at most the identity, tr A_i ≤ ε. Write k = m+1 ≥ 2, x = min(ε,m²/(m+1)), F_k(ε) = (√(1−x/m)+√x)² for ε > 0.",
+  "results": {
+    "optimal": {
+      "theorem": "Deletion.optimal",
+      "statement": "A bound h works for every family with rank A_i ≤ k if and only if h ≥ F_k(ε)."
+    },
+    "lists": {
+      "theorem": "Deletion.optimal_lists",
+      "statement": "The same iff holds for lists of k complex vectors with squared length ≤ ε, uniform label weights and total mean outer product at most I."
+    },
+    "examples": {
+      "theorem": "Deletion.sharp_examples",
+      "statement": "For every h < F_k(ε), finite uniform lists of k real vectors have total mean outer product I, equal lengths within each list, and no choice of outer products summing to at most hI."
+    },
+    "unbounded": {
+      "theorem": "Deletion.optimal_all",
+      "statement": "With no common rank cap, the exact threshold for ε > 0 is (1+√ε)²."
+    },
+    "envelope": {
+      "theorem": "Deletion.rank_envelope",
+      "statement": "For H positive definite and item-specific m_i ≥ 1, 0 < t_i ≤ m_i+1, rank A_i ≤ m_i+1 and t_i(m_i+1−t_i) tr(H⁻¹A_i) ≤ m_i(t_i−1), one choice sums to at most H + ∑ t_i A_i."
+    },
+    "paving": {
+      "theorem": "Deletion.infinite_paving",
+      "statement": "A zero-diagonal self-adjoint contraction admits a partition into at most ceil(12/η²)² parts with compressed norms at most η for 0 < η ≤ 1, for any Hilbert basis."
+    },
+    "extension": {
+      "theorem": "Deletion.kadison_singer",
+      "statement": "Every pure state on the diagonal algebra in a complex Hilbert basis extends uniquely to a state on all bounded operators, and the extension is pure."
+    },
+    "outcomes": {
+      "theorem": "Deletion.optimal_outcomes",
+      "statement": "A rank cap of any positive size imposed solely on outcomes gives the unrestricted threshold."
+    },
+    "distinction": {
+      "theorem": "Deletion.rank_distinction",
+      "statement": "At trace 1/2 a mean rank cap of two guarantees 2I, whereas an outcome rank cap of two does not."
+    }
+  },
+  "formalization": {
+    "files": [
+      "lean/Threshold.lean",
+      "lean/Selector.lean",
+      "lean/Sharp.lean",
+      "lean/Unbounded.lean",
+      "lean/Envelope.lean",
+      "lean/Infinite.lean",
+      "lean/KadisonSinger.lean",
+      "lean/Standard.lean",
+      "lean/Outcome.lean"
+    ],
+    "lean": "4.33.1",
+    "mathlib": "v4.33.1",
+    "modules": 75,
+    "axiom_reports": 350
+  },
+  "limitations": [
+    "Sharpness allows the dimension and number of items to grow. Labels may repeat.",
+    "The rank hypothesis is on each mean. A list length bound alone gives this rank cap for vector outer products.",
+    "The sharp constants apply to independent one-sided selection. They do not imply sharp constants for partition, paving or two-sided signing.",
+    "Prior work gives the scalar upper bounds on the nonconstant branch. No priority claim. Independent human verification is outstanding."
+  ],
+  "ai_disclosure": "AI_USE.md",
+  "repository": "https://github.com/joshnunley/kadison-singer-deletion"
+}

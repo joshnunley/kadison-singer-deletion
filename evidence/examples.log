@@ -1,0 +1,6 @@
+k=2, d=4, depth=1, coordinates=5, trace cap=61/169, all 16 choices, tree quotient=289/338
+k=4, d=3, depth=1, coordinates=10, trace cap=1, all 64 choices, tree quotient=3/2
+k=2, d=4, depth=3, coordinates=85, trace cap=61/169, sampled 64 choices, tree quotient=867/676
+k=4, d=3, depth=3, coordinates=820, trace cap=1, sampled 64 choices, tree quotient=9/4
+Pair selector bound at delta=1/20 is 4/5.
+Three-label example in dimension 813, det(2I-C)=-7/729.
