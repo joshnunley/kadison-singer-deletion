@@ -22,6 +22,10 @@ modules=(
   Graft Levels Atom Load Sparsity Energy
   Fill Hard Parameters Sharp Tune Threshold
   Unbounded Selector Outcome
+  Retreat Saving FiniteEdge StarAttain OrderDrop PriceProduct
+  BoundaryStep FloorDet Plateau Deficiency StrictChoice Attainment
+  ComplementRank FlatFrame Prescribed FiniteEnvelope
+  MirrorMix Wave BranchMix TreeForm TreeSpectrum OuterRead TreeMixed SelectionResults
 )
 reports=0
 for mod in "${modules[@]}"; do

@@ -5,8 +5,8 @@ title: Sharp spectral selection from finite lists (proofs and reproducibility fi
 authors:
 - family-names: Nunley
   given-names: Joshua
-version: 0.1.0
-date-released: '2026-12-18'
+version: 0.2.0
+date-released: '2026-12-19'
 repository-code: https://github.com/joshnunley/kadison-singer-deletion
 keywords:
 - kadison-singer
@@ -23,6 +23,6 @@ preferred-citation:
   - family-names: Nunley
     given-names: Joshua
   year: 2026
-  version: 0.1.0
+  version: 0.2.0
   notes: Research preprint with substantial AI assistance. See AI_USE.md.
-  url: https://github.com/joshnunley/kadison-singer-deletion/blob/v0.1.0/paper/paper.pdf
+  url: https://github.com/joshnunley/kadison-singer-deletion/blob/v0.2.0/paper/paper.pdf

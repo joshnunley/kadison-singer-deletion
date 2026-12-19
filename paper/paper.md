@@ -1,10 +1,10 @@
 # Sharp spectral selection from finite lists
 
-**Joshua Nunley** · Research preprint · 18 December 2026 · v0.1.0
+**Joshua Nunley** · Research preprint · 19 December 2026 · v0.2.0
 
-**Abstract.** We determine the smallest dimension-free bound for selecting one vector from each of several lists of length $k$. The same value is optimal for choosing positive semidefinite matrices when each mean has rank at most $k$. For the lower bound, a finite tree of regular simplices converts every selection into a test vector with the same energy. For the upper bound, deleting one factor of a determinant section controls all remaining directional derivatives. We derive the Kadison–Singer state-extension theorem by this route. The proofs include a Lean formalization.
+**Abstract.** We determine the exact dimension-free bound for choosing one positive semidefinite matrix from each of several finite supports. If the means sum to at most the identity, have trace at most $\epsilon>0$ and rank at most $k\ge2$, the bound is $(\sqrt{1-x/(k-1)}+\sqrt x)^2$ for $x=\min\{\epsilon,(k-1)^2/k\}$. Real vector lists of length $k$ suffice for sharpness. The curve becomes constant at $(k-1)^2/k$, but a finite instance attains the worst value exactly when $\epsilon>k-1$. A rank test tells when prescribed means guarantee a strict improvement over $k$ for every realization. Its proof tracks the order of vanishing of a determinant polynomial. The lower-bound trees have the same spectrum for every selection. The proof also yields the Kadison–Singer state-extension theorem. Lean verifies these results.
 
-**AI disclosure.** OpenAI Codex contributed substantially to the mathematics, formalization and text. Independent human verification is outstanding. [Proofs and disclosure](https://github.com/joshnunley/kadison-singer-deletion/tree/v0.1.0).
+**AI disclosure.** OpenAI Codex contributed substantially to the mathematics, formalization and text. Independent human verification is outstanding. [Proofs and disclosure](https://github.com/joshnunley/kadison-singer-deletion/tree/v0.2.0).
 
 ## 1. The exact threshold
 
@@ -239,20 +239,46 @@ Consequently $\psi(T)=\varphi(\operatorname{diag}T)$ for all $T$. This formula g
 
 The literature comparison is a guide to the scope of the results. The arguments above use no previous selection, paving or state-extension theorem.
 
+\clearpage
+
+### Two further comparisons
+
+**Individual steps.** The scalar budget in Section 6 can also be obtained from the barrier lemma of [Leake and Ravichandran, Propositions 4.2–4.3](https://arxiv.org/pdf/1609.04195#page=16), in the form of [Xu, Xu and Zhu, Proposition 4.5](https://arxiv.org/pdf/2106.09205#page=21). For $k=m+1$ form
+
+$$
+       G(z,w)=z^k P(X+tA-A/z+wB).
+$$
+
+The degree in direction $A$ is at most its initial rank, as differentiation and translation cannot increase it. Thus $G$ is polynomial. The substitution $-1/z$ preserves the upper half-plane and specialization on the boundary follows by a limit. The point $(1/t,0)$ is above its roots since $t-1/z\ge0$ on the required ray. At $w=0$ the leading coefficient is positive and the roots in $z$ are $\lambda_j/(1+t\lambda_j)$ for the positive $\lambda_j$, padded with zeros to degree $k$.
+
+At $(1/t,0)$ the logarithmic derivative in $z$ is $kt+t^2\alpha$. Since the smallest root is nonnegative, the permitted left shift in their equation (4.7) is at least
+
+$$
+       \frac{m^2}{kt(m+t\alpha)}\ \ge\ \frac1t-\frac1k .
+$$
+
+The last inequality is the Section 6 budget. At $z=1/k$ the $(k-1)$st derivative of $G$ in $z$ equals
+$(k-1)!(1-D_A)P(X+tA+wB)$.
+Monotonicity permits the smaller shift and gives the same comparison in direction $B$. The deletion argument supplies a direct proof of this step.
+
+**Trees.** The unrestricted lower bound follows already from the biregular tree spectrum in [Marcus, Spielman and Srivastava, Section 2.3](https://arxiv.org/pdf/1304.4132#page=4). On finite balls of the $(D,C)$-biregular tree give every column of the biadjacency matrix (row degree $D$, column degree $C$) all its signings with uniform probability, with entries scaled by $1/\sqrt D$. The total mean is at most $I$ and traces are at most $C/D$. On a tree all signs can be removed by row and column sign changes. As the balls grow, the squared norm tends to $(\sqrt{D-1}+\sqrt{C-1})^2/D$, by approximation with finitely supported vectors. Now take $C=\lfloor\epsilon D\rfloor$ and let $D$ grow. Section 3 uses unequal parent and child weights and a simplex to reach the fixed-rank value with only $k$ real labels. See also [Xu, Xu and Zhu, Theorems 1.9 and 4.1](https://arxiv.org/pdf/2106.09205) for the polynomial bounds.
+
 ## 10. Reading the formal proof
 
-The [versioned source](https://github.com/joshnunley/kadison-singer-deletion/tree/v0.1.0) uses Lean 4.33.1 and Mathlib v4.33.1. All names below are in the namespace `Deletion`. Each proof file reports its theorem dependencies. The [verification guide](https://github.com/joshnunley/kadison-singer-deletion/blob/v0.1.0/VERIFY.md) explains the checks and the mathematical conventions.
+The [versioned source](https://github.com/joshnunley/kadison-singer-deletion/tree/v0.2.0) uses Lean 4.33.1 and Mathlib v4.33.1. All names below are in the namespace `Deletion`. Each proof file reports its theorem dependencies. The [verification guide](https://github.com/joshnunley/kadison-singer-deletion/blob/v0.2.0/VERIFY.md) explains the checks and the mathematical conventions.
 
 | Statement | Lean entry point |
 |---|---|
-| Exact mean-rank threshold | [`optimal`](https://github.com/joshnunley/kadison-singer-deletion/blob/v0.1.0/lean/Threshold.lean) |
-| Exact list threshold | [`optimal_lists`](https://github.com/joshnunley/kadison-singer-deletion/blob/v0.1.0/lean/Selector.lean) |
-| Finite obstruction for each smaller value | [`sharp_examples`](https://github.com/joshnunley/kadison-singer-deletion/blob/v0.1.0/lean/Sharp.lean) |
-| Unrestricted threshold | [`optimal_all`](https://github.com/joshnunley/kadison-singer-deletion/blob/v0.1.0/lean/Unbounded.lean) |
-| Outcome rank versus mean rank | [`rank_distinction`](https://github.com/joshnunley/kadison-singer-deletion/blob/v0.1.0/lean/Outcome.lean) |
-| Matrix bound with individual steps | [`rank_envelope`](https://github.com/joshnunley/kadison-singer-deletion/blob/v0.1.0/lean/Envelope.lean) |
-| Paving for an arbitrary Hilbert basis | [`infinite_paving`](https://github.com/joshnunley/kadison-singer-deletion/blob/v0.1.0/lean/Infinite.lean) |
-| Pure state extension | [`kadison_singer`](https://github.com/joshnunley/kadison-singer-deletion/blob/v0.1.0/lean/KadisonSinger.lean) |
+| Exact mean-rank threshold | [`optimal`](https://github.com/joshnunley/kadison-singer-deletion/blob/v0.2.0/lean/Threshold.lean) |
+| Exact list threshold | [`optimal_lists`](https://github.com/joshnunley/kadison-singer-deletion/blob/v0.2.0/lean/Selector.lean) |
+| Finite obstruction for each smaller value | [`sharp_examples`](https://github.com/joshnunley/kadison-singer-deletion/blob/v0.2.0/lean/Sharp.lean) |
+| Unrestricted threshold | [`optimal_all`](https://github.com/joshnunley/kadison-singer-deletion/blob/v0.2.0/lean/Unbounded.lean) |
+| Outcome rank versus mean rank | [`rank_distinction`](https://github.com/joshnunley/kadison-singer-deletion/blob/v0.2.0/lean/Outcome.lean) |
+| Matrix bound with individual steps | [`rank_envelope`](https://github.com/joshnunley/kadison-singer-deletion/blob/v0.2.0/lean/Envelope.lean) |
+| Paving for an arbitrary Hilbert basis | [`infinite_paving`](https://github.com/joshnunley/kadison-singer-deletion/blob/v0.2.0/lean/Infinite.lean) |
+| Pure state extension | [`kadison_singer`](https://github.com/joshnunley/kadison-singer-deletion/blob/v0.2.0/lean/KadisonSinger.lean) |
+
+**Finite instances.** Theorem 5 appears in [Attainment](https://github.com/joshnunley/kadison-singer-deletion/blob/v0.2.0/lean/Attainment.lean) and the prescribed-means equivalence in [Prescribed](https://github.com/joshnunley/kadison-singer-deletion/blob/v0.2.0/lean/Prescribed.lean).
 
 **Normalization.** The formal list theorem uses the variables of Theorem 1. Its trace bound concerns every outer product. Corollary 2 changes the scale by $k$. A choice from finite positive supports has positive probability under the product law. The formal assertion is existence of the tuple.
 
@@ -260,4 +286,95 @@ The [versioned source](https://github.com/joshnunley/kadison-singer-deletion/tre
 
 **Examples.** The formal simplex has labels indexed by one extra point adjoined to $m$ coordinates. The code proves the zero mean, covariance and squared length directly. It chooses $b^2<\epsilon$ first and then $d$ with $r/d+b^2\le\epsilon$. This gives the same strict obstruction as the limit in Section 3.
 
-**State extension.** Purity means extremality among positive unital linear functionals. The basis may be uncountable. The [standard basis specialization](https://github.com/joshnunley/kadison-singer-deletion/blob/v0.1.0/lean/Standard.lean) includes a check of the diagonal algebra. Earlier Lean work on the extension problem includes [Shen, Wang and Zhi](https://mechmath.github.io/publication/com-bound/).
+**State extension.** Purity means extremality among positive unital linear functionals. The basis may be uncountable. The [standard basis specialization](https://github.com/joshnunley/kadison-singer-deletion/blob/v0.2.0/lean/Standard.lean) includes a check of the diagonal algebra. Earlier Lean work on the extension problem includes [Shen, Wang and Zhi](https://mechmath.github.io/publication/com-bound/).
+
+## 11. Finite attainment
+
+The sharp curve becomes constant before any finite example can attain it.
+
+**Theorem 5.** Let $k=m+1\ge2$ and $\epsilon>0$. The worst value in Theorem 1 is attained by a finite instance if and only if $\epsilon>m$. The same holds for uniform vector lists, even with real vectors of equal length within each list and total mean exactly $I$.
+
+**A correction in any direction.** In Theorem 3 one can replace the right side $W$ by $W-C$ for any fixed $C\succeq0$ satisfying $\operatorname{tr}(H^{-1}C)\le1$. The choice may depend on $C$.
+
+Indeed, for any $K\succeq0$, the factors of Section 5 at $W+K$ in direction $C$ satisfy
+
+$$
+0\le\lambda_j\le\sum_\ell\lambda_\ell
+=\phi_C(W+K)\le\phi_C(W)\le\operatorname{tr}(H^{-1}C).
+$$
+
+The last inequality tracks $C$ through Section 6. Evaluating the product at $-s$ for $0<s<1$ gives strict positivity. Apply Section 7 at $W-sC$ and take $s$ up to one. One tuple recurs along a subsequence. For example, we can subtract $I/\operatorname{tr}(H^{-1})$.
+
+Below the cutoff, $a$ in Section 7 is positive. Using $H=aI$ in dimension $n$ saves $a/n$ on $F_k(\epsilon)$. Qualitative strictness also follows from the positive starting parameter in the [Xu–Xu–Zhu barrier proof](https://arxiv.org/pdf/2106.09205#page=25). Without a rank cap the same method with $H=\sqrt{\epsilon}(1+\sqrt{\epsilon})I$ and $t=1+\sqrt{\epsilon}$ saves $\sqrt{\epsilon}(1+\sqrt{\epsilon})/n$.
+
+**Prescribed means on the plateau.** Fix PSD means $A_i$ of rank at most $k$ and put $D=I-\sum_i A_i\succeq0$. These means guarantee a choice of norm strictly below $k$ for every realization if and only if, for every subfamily $S$ of the index set $J$,
+
+$$
+\operatorname{rank}\left(D+\sum_{i\in S} A_i\right)+m|J\setminus S|\ \ge n. \tag{11}
+$$
+
+Failure forces equality for every realization by uniform lists of exactly $k$ vectors. Other realizations can still admit strict choices. For example one mean $I_k$ fails (11). Its deterministic realization costs one, while the uniform list $\sqrt{k}\,e_j$ costs $k$.
+
+\clearpage
+
+### The order of vanishing at the boundary
+
+For any $D\succeq0$ and subfamily $J$, set
+
+$$
+P_J=\prod_{i\in J}(1-D_{A_i})\det,\qquad W_J=k\left(D+\sum_{i\in J} A_i\right).
+$$
+
+The polynomial $P_J(W_J+xI)$ is positive for $x>0$ by Section 6, starting at $kD+xI$ with steps $k$. These steps satisfy the budget for every initial barrier.
+
+**Claim.** If (11) holds with $n-d$ in place of $n$ for some integer $d\ge0$, the order of vanishing at $x=0$ is at most $d$.
+
+For $J$ empty this follows by factoring the determinant in an eigenbasis of $D$. Otherwise remove one index $i$. Write $A=A_i$, $P=P_{J\setminus\{i\}}$ and $X=W_J-kA+xI$. Consider
+
+$$
+u=P(X),\qquad v=P(X+kA),\qquad w=(1-D_A)P(X+kA).
+$$
+
+For $u$ the reduced family satisfies the hypothesis with $d+m$ by testing subsets omitting $i$. For $v$ use $D+A$ and $d$ by testing subsets containing $i$. Thus $u$ and $v$ are bounded below by positive multiples of $x^{d+m}$ and $x^d$ near zero from the right.
+
+At $X$ use the section in direction $A$. Sections 5 and 6 give at most $k$ positive factors. Pad with zeros to make $k$ parameters $\lambda_j$. Put $y_j=(1+k\lambda_j)^{-1}$. Then
+
+$$
+\frac{u}{v}=\prod_{j=1}^k y_j,\qquad
+\frac{w}{v}=1-\sum_{j=1}^k\frac{\lambda_j}{1+k\lambda_j}
+=\frac1k\sum_{j=1}^k y_j .
+$$
+
+Each $y_j$ is at most their sum, so $u v^{k-1}\le k^k w^k$. The left side is at least a positive multiple of $x^{kd+m}$. If $w$ vanished to order $d+1$ or higher, the right side would be $O(x^{kd+k})$, impossible since $m=k-1$. This proves the claim. The arithmetic–geometric mean inequality would also remove the constant $k^k$.
+
+\clearpage
+
+### The rank test and its converse
+
+For the original $D$ we have $W_J=kI$. Under (11) take $d=0$ in the claim. Thus $P_J(kI)>0$. The same proof with $D+K/k$ gives $P_J(kI+K)>0$ for every $K\succeq0$, since adding a PSD matrix cannot decrease rank. Hence $kI$ is above. The product argument at the beginning of this section allows a small retreat in direction $I$, using the finite value of $\phi_I(kI)$. Section 7 gives a strict choice.
+
+If every trace is at most $m$, (11) follows at once. The matrix $D+\sum_{i\in S}A_i$ lies between zero and $I$, so its rank is at least its trace. Its trace is at least $n-m|J\setminus S|$. This proves strictness throughout the plateau up to and including $\epsilon=m$.
+
+**Necessity.** Write $A_i=\sum_{\ell=1}^k\lambda_\ell u_\ell u_\ell^*$ using its positive eigenvalues with orthonormal eigenvectors and padding with zeros. With $\omega=\exp(2\pi\mathrm i/k)$ use the uniform list
+
+$$
+v_j=\sum_{\ell=1}^k\sqrt{\lambda_\ell}\,\omega^{\ell j}u_\ell,\qquad 1\le j\le k .
+$$
+
+The squared lengths are $\operatorname{tr}A_i$ and orthogonality of characters gives mean $A_i$. For any uniform $k$-vector realization the difference between $kI$ and the chosen sum equals $kD$ plus all unchosen outer products. This is PSD. Its rank is at most the left side of (11), since the unchosen vectors from $S$ lie in the sum of their mean ranges and there are only $m$ unchosen vectors for each other item. If (11) fails this difference is singular for every choice.
+
+**Attainment.** For $\epsilon>m$ choose $q$ with $1/q\le\epsilon-m$. Use one common coordinate and $m$ private coordinates per item. Give item $i$ the $k$ real vectors $q^{-1/2}e_0+\sqrt m\,s_j^{(i)}$ using the unit simplex of Section 3 in its private coordinates. Their squared lengths are $m+1/q$ and the means sum to the identity in dimension $mq+1$. The empty subset violates (11). This finishes Theorem 5.
+
+## 12. The spectrum of the obstruction
+
+Every two selections in the trees of Section 3 give orthogonally conjugate sums, including the deterministic filling. The same change of coordinates works for all admissible parent and child weights.
+
+**Proof.** Normalize every choice to one fixed simplex label. We construct an orthogonal change of coordinates fixing the root. At height zero there is nothing to do. At a root with $d$ items, each item has $m$ children, each carrying a full copy of the preceding tree. First normalize all those copies recursively. Their root coordinates stay fixed.
+
+For each root item choose an orthogonal map $R$ of the $m$ child indices taking its selected simplex direction to the fixed direction. Reflection perpendicular to their difference works when they differ. Apply $R$ across the $m$ copies at every corresponding vertex. This makes the selected linear form at the root agree with the fixed form in the new coordinates. Below it the $m$ normalized subtrees have identical quadratic forms, so their sum is unchanged by mixing the copies.
+
+To include the filling, center each chosen squared form by subtracting its mean over the labels. At the root that mean is $a^2 z_0^2+(b^2/m)\sum_j z_j^2$, where $z_0$ is the parent coordinate and the $z_j$ are the children of the item. It is invariant under $R$. The centered subtree forms obey the same recursion and deterministic items contribute zero. Adding back all means adds the identity by normalization. This proves conjugacy.
+
+**Mixed polynomial.** For a rank-one update the determinant is affine in its scalar coefficient. Thus a fixed choice of labels gives the characteristic polynomial by applying its insertion operators to the determinant at $zI$. Averaging in each slot independently replaces the outcomes by the means, as in [Marcus, Spielman and Srivastava](https://arxiv.org/pdf/1306.3969). All the polynomials being averaged are identical here. The mixed polynomial therefore equals the characteristic polynomial of every selection. In particular these examples witness sharpness for the corresponding largest-root bounds.
+
+The proof files [BranchMix](https://github.com/joshnunley/kadison-singer-deletion/blob/v0.2.0/lean/BranchMix.lean), [TreeSpectrum](https://github.com/joshnunley/kadison-singer-deletion/blob/v0.2.0/lean/TreeSpectrum.lean) and [TreeMixed](https://github.com/joshnunley/kadison-singer-deletion/blob/v0.2.0/lean/TreeMixed.lean) give the recursion, the conjugation and the identity for each complex $z$.

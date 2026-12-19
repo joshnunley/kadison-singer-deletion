@@ -12,7 +12,7 @@ meta = json.loads((root.parent / "metadata/results.json").read_text())
 title = meta["title"]
 source = (root / "paper.md").read_text().strip()
 assert source.startswith("# " + title)
-source = source.replace("**Joshua Nunley** · Research preprint · 18 December 2026 · v0.1.0\n", "", 1)
+source = source.replace("**Joshua Nunley** · Research preprint · 19 December 2026 · v0.2.0\n", "", 1)
 def tex(text):
     return subprocess.check_output(
         ["pandoc", "-f", "markdown+tex_math_dollars-smart-implicit_figures",
@@ -23,6 +23,8 @@ def typeset(md):
     for para in md.strip().split("\n\n"):
         if para.startswith("## ") and not para.startswith("## 1. "):
             blocks.append(r"\clearpage" + "\n" + tex(para))
+        elif para == r"\clearpage":
+            blocks.append(para)
         elif para.startswith("| "):
             rows = [row.strip().strip('|').split(" | ") for row in para.splitlines()]
             n = len(rows[0])
@@ -119,7 +121,7 @@ preamble = r"""\documentclass[12pt,letterpaper]{article}
 \begin{document}
 {\raggedright\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink} TITLEHERE\par}
 \vspace{3pt}
-{\large Joshua Nunley}\quad{\small\color{accent}\sffamily 18 December 2026\quad / \quad v0.1.0}
+{\large Joshua Nunley}\quad{\small\color{accent}\sffamily 19 December 2026\quad / \quad v0.2.0}
 \par\vspace{4pt}\hrule height .55pt\vspace{4pt}
 """
 with TemporaryDirectory() as out:
@@ -154,7 +156,7 @@ with TemporaryDirectory() as out:
         c.setLineWidth(.5)
         c.line(78,59,w-78,59)
         c.drawString(78,43,meta["short_title"])
-        c.drawRightString(w-78,43,"VERSION 0.1.0")
+        c.drawRightString(w-78,43,"VERSION 0.2.0")
         c.save()
         page.merge_page(PdfReader(stream).pages[0])
     result.write(root / "paper.pdf")

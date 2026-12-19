@@ -1,11 +1,11 @@
 {
   "title": "Sharp spectral selection from finite lists",
   "author": "Joshua Nunley",
-  "version": "0.1.0",
-  "date": "2026-12-18",
+  "version": "0.2.0",
+  "date": "2026-12-19",
   "field": "Operator theory / Spectral selection",
   "short_title": "Sharp spectral selection from finite lists",
-  "summary": "Exact dimension-free constants for choosing one vector from each k-element list and for PSD selection with bounded mean rank. Finite simplex trees give the lower bounds. A determinant tensor proof reaches the Kadison–Singer extension theorem.",
+  "summary": "Exact dimension-free spectral selection, finite attainment, a test for prescribed means and isospectral simplex trees. A determinant tensor proof also gives Kadison–Singer state extension.",
   "keywords": [
     "kadison-singer",
     "spectral-graph-theory",
@@ -53,6 +53,38 @@
     "distinction": {
       "theorem": "Deletion.rank_distinction",
       "statement": "At trace 1/2 a mean rank cap of two guarantees 2I, whereas an outcome rank cap of two does not."
+    },
+    "attained_iff": {
+      "theorem": "Deletion.attained_iff",
+      "statement": "For k=m+1 and positive epsilon, a finite example attains the sharp bound exactly when epsilon exceeds m."
+    },
+    "list_attained_iff": {
+      "theorem": "Deletion.list_attained_iff",
+      "statement": "The same threshold holds for uniform real vector lists with equal lengths within each item and total mean the identity."
+    },
+    "rank_saving": {
+      "theorem": "Deletion.rank_saving",
+      "statement": "A schedule can absorb any one prescribed positive semidefinite correction C with trace of inverse start times C at most one."
+    },
+    "isotropic_saving": {
+      "theorem": "Deletion.isotropic_saving",
+      "statement": "For trace cap epsilon>0 the unrestricted scalar bound improves by sqrt(epsilon)(1+sqrt(epsilon))/n in dimension n."
+    },
+    "deficiency_bound": {
+      "theorem": "Deletion.deficiency_bound",
+      "statement": "A dimension shortfall of at most d in every subfamily bounds the order of vanishing at the plateau by d."
+    },
+    "alwaysStrict_iff": {
+      "theorem": "Deletion.alwaysStrict_iff",
+      "statement": "Every realization allows strict selection on the plateau exactly when all subfamilies pass the rank test."
+    },
+    "Coherent.conjugate": {
+      "theorem": "Deletion.Coherent.conjugate",
+      "statement": "On recursively grafted trees the padded sums are conjugate by a real orthogonal matrix."
+    },
+    "Coherent.mixed": {
+      "theorem": "Deletion.Coherent.mixed",
+      "statement": "The mixed polynomial evaluates to the characteristic polynomial of each tree selection at every complex number."
     }
   },
   "formalization": {
@@ -65,12 +97,19 @@
       "lean/Infinite.lean",
       "lean/KadisonSinger.lean",
       "lean/Standard.lean",
-      "lean/Outcome.lean"
+      "lean/Outcome.lean",
+      "lean/Attainment.lean",
+      "lean/Saving.lean",
+      "lean/FiniteEnvelope.lean",
+      "lean/Deficiency.lean",
+      "lean/Prescribed.lean",
+      "lean/TreeSpectrum.lean",
+      "lean/TreeMixed.lean"
     ],
     "lean": "4.33.1",
     "mathlib": "v4.33.1",
-    "modules": 75,
-    "axiom_reports": 350
+    "modules": 99,
+    "axiom_reports": 444
   },
   "limitations": [
     "Sharpness allows the dimension and number of items to grow. Labels may repeat.",

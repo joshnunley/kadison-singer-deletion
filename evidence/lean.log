@@ -1,6 +1,9 @@
 lean/Active.lean: OK
 lean/Allocate.lean: OK
 lean/Atom.lean: OK
+lean/Attainment.lean: OK
+lean/BoundaryStep.lean: OK
+lean/BranchMix.lean: OK
 lean/Breakdown.lean: OK
 lean/Budget.lean: OK
 lean/CancelRoot.lean: OK
@@ -9,16 +12,22 @@ lean/Closure.lean: OK
 lean/Color.lean: OK
 lean/ColumnPart.lean: OK
 lean/CompactFactors.lean: OK
+lean/ComplementRank.lean: OK
 lean/ContinuousSlots.lean: OK
 lean/Convergence.lean: OK
 lean/Corner.lean: OK
 lean/Count.lean: OK
+lean/Deficiency.lean: OK
 lean/Deletions.lean: OK
 lean/DetTensor.lean: OK
 lean/Diagonal.lean: OK
 lean/Energy.lean: OK
 lean/Envelope.lean: OK
 lean/Fill.lean: OK
+lean/FiniteEdge.lean: OK
+lean/FiniteEnvelope.lean: OK
+lean/FlatFrame.lean: OK
+lean/FloorDet.lean: OK
 lean/Fork.lean: OK
 lean/Graft.lean: OK
 lean/Gram.lean: OK
@@ -34,23 +43,32 @@ lean/Law.lean: OK
 lean/Levels.lean: OK
 lean/Load.lean: OK
 lean/Localize.lean: OK
+lean/MirrorMix.lean: OK
 lean/Moments.lean: OK
 lean/Move.lean: OK
 lean/Multiplier.lean: OK
+lean/OrderDrop.lean: OK
 lean/Outcome.lean: OK
+lean/OuterRead.lean: OK
 lean/Parameters.lean: OK
 lean/Partition.lean: OK
 lean/Paving.lean: OK
+lean/Plateau.lean: OK
 lean/Positive.lean: OK
+lean/Prescribed.lean: OK
+lean/PriceProduct.lean: OK
 lean/Pure.lean: OK
 lean/RankRay.lean: OK
 lean/RankStep.lean: OK
 lean/RealForm.lean: OK
 lean/RealSlope.lean: OK
 lean/Response.lean: OK
+lean/Retreat.lean: OK
 lean/RootSum.lean: OK
+lean/Saving.lean: OK
 lean/Schedule.lean: OK
 lean/Selection.lean: OK
+lean/SelectionResults.lean: OK
 lean/Selector.lean: OK
 lean/Sharp.lean: OK
 lean/Simplex.lean: OK
@@ -64,15 +82,21 @@ lean/Squeeze.lean: OK
 lean/Stable.lean: OK
 lean/Stage.lean: OK
 lean/Standard.lean: OK
+lean/StarAttain.lean: OK
+lean/StrictChoice.lean: OK
 lean/Tail.lean: OK
 lean/Tangent.lean: OK
 lean/Threshold.lean: OK
 lean/Trace.lean: OK
+lean/TreeForm.lean: OK
+lean/TreeMixed.lean: OK
+lean/TreeSpectrum.lean: OK
 lean/Tune.lean: OK
 lean/Unbounded.lean: OK
 lean/Undo.lean: OK
 lean/Vanishing.lean: OK
 lean/Vertical.lean: OK
+lean/Wave.lean: OK
 lean/check.sh: OK
 lean-toolchain: OK
 lakefile.toml: OK
@@ -580,4 +604,146 @@ Checking lean/Outcome.lean
 'Deletion.three_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.rank_distinction' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-Checked 75 modules and 350 axiom reports.
+Checking lean/Retreat.lean
+'Deletion.Stage.retreat_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Stage.retreat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Stage.passive' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Saving.lean
+'Deletion.select_retreat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.schedule_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.rank_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/FiniteEdge.lean
+'Deletion.edge_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.choose_rank_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/StarAttain.lean
+'Deletion.star_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.star_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.finite_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/OrderDrop.lean
+'Deletion.continuous_realSection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.realSection_divX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.FloorAt.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.floor_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/PriceProduct.lean
+'Deletion.Breakdown.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/BoundaryStep.lean
+'Deletion.Stage.boundary_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.floor_combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/FloorDet.lean
+'Deletion.det_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.det_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Plateau.lean
+'Deletion.plateau_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.plateau_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.plateau_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.plateau_available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.plateau_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.plateau_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Deficiency.lean
+'Deletion.RankFits.drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.RankFits.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Stage.height_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.deficiency_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/StrictChoice.lean
+'Deletion.sublist_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.fits_of_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.fits_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.strict_of_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.strict_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.finite_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Attainment.lean
+'Deletion.ListAttained.general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Attained.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.list_attained_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.attained_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/ComplementRank.lean
+'Deletion.rank_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.rank_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.missing_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.cover_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.necessary_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/FlatFrame.lean
+'Deletion.char_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.char_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.tone_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.flat_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.flat_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.rotate_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.flat_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Prescribed.lean
+'Deletion.uniform_requires_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.alwaysStrict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/FiniteEnvelope.lean
+'Deletion.envelope_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.isotropic_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/MirrorMix.lean
+'Deletion.mirror_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.mirror_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.rotate_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Wave.lean
+'Deletion.root_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.mix_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.mixed_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.mixed_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.mixed_song' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/BranchMix.lean
+'Deletion.branch_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.branch_song' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.coherent_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Coherent.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.coherent_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/TreeForm.lean
+'Deletion.bil_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.bil_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.bil_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.bil_play' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.bil_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.bil_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.bil_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/TreeSpectrum.lean
+'Deletion.basis_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.bil_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.basis_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Coherent.conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Coherent.isospectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/OuterRead.lean
+'Deletion.outer_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.outer_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.outer_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.list_outer_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/TreeMixed.lean
+'Deletion.Stage.constant_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.same_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Coherent.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/SelectionResults.lean
+'Deletion.attained_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.isotropic_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.optimal_outcomes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.alwaysStrict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.standard_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Coherent.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checked 99 modules and 444 axiom reports.

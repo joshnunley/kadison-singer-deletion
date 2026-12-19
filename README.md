@@ -1,6 +1,6 @@
 # Sharp spectral selection from finite lists
 
-**Joshua Nunley** · Research preprint · 18 December 2026 · v0.1.0
+**Joshua Nunley** · Research preprint · 19 December 2026 · v0.2.0
 
 [Paper (PDF)](paper/paper.pdf) · [Readable text](paper/paper.md) · [Short Kadison–Singer proof](KADISON_SINGER.md) · [Verification](VERIFY.md) · [Results](metadata/results.json) · [Citation](CITATION.cff)
 
@@ -9,6 +9,14 @@ Suppose vectors come in pairs. You must take one from each pair. If the sum of *
 **The fraction $4/5$ is best possible.** For any smaller number, some finite system of pairs defeats every choice. The vectors can be real, the two lengths in each pair equal, and the total outer product exactly the identity.
 
 **AI disclosure.** OpenAI Codex contributed substantially to the mathematics, implementation and text. See [AI_USE.md](AI_USE.md). Independent human verification and peer review are outstanding.
+
+## What changes in finite dimension
+
+For pairs in the normalization below, the universal bound stops increasing at trace $1/2$. Yet **no finite instance attains that bound until the trace allowance exceeds 1**. More generally, the plateau starts at $(k-1)^2/k$ and the exact threshold for finite attainment is $\epsilon>k-1$.
+
+* [Finite attainment](lean/Attainment.lean) and [the prescribed-means test](lean/Prescribed.lean) distinguish the optimal uniform guarantee from strict improvement for a given finite system.
+* [The direction-dependent correction](lean/Saving.lean) and [the scalar savings](lean/FiniteEnvelope.lean) quantify some of that improvement.
+* Every selection in the recursively constructed trees has [the same spectrum](lean/TreeSpectrum.lean) and [the same characteristic polynomial as the mixed polynomial](lean/TreeMixed.lean).
 
 ## The exact guarantee
 
@@ -46,4 +54,4 @@ bash scripts/verify.sh
 python3 scripts/examples.py
 ```
 
-Lean 4.33.1 · Mathlib v4.33.1 · 75 modules · 350 axiom reports. [Build log](evidence/lean.log) · [Audit guide](VERIFY.md) · [Exact examples](evidence/examples.log) · [Standalone pdfLaTeX source](paper/paper.tex)
+Lean 4.33.1 · Mathlib v4.33.1 · 99 modules · 444 axiom reports. [Build log](evidence/lean.log) · [Audit guide](VERIFY.md) · [Exact examples](evidence/examples.log) · [Standalone pdfLaTeX source](paper/paper.tex)
